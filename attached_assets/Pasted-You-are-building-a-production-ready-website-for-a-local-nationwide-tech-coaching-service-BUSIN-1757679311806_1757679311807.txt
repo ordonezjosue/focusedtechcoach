@@ -1,0 +1,109 @@
+You are building a production-ready website for a local + nationwide tech-coaching service.
+
+BUSINESS
+- Name: NextStep Tech Coaching
+- Primary offers: Patient one-on-one tech coaching for phones, computers, smart-home, cybersecurity basics.
+- Delivery: In-home (Rockingham County NH, Rowley MA area, Sarasota FL area) + Zoom coaching nationwide.
+- Trust: Background-checked coaches, clear scope, no-surprise pricing, reviews/testimonials.
+
+GOALS
+1) Convert visitors into bookings (in-home or Zoom).
+2) Rank locally for “tech help”, “computer tutoring”, “smartphone help”, “Wi-Fi setup”, “Zoom help for seniors” in the specified service areas.
+3) Make it extremely easy to understand services, pricing, availability, and policies.
+
+TECH & QUALITY BAR
+- Framework: Next.js 14 (App Router) with TypeScript.
+- Styling: Tailwind CSS + shadcn/ui components.
+- Forms & validation: React Hook Form + Zod.
+- State: Minimal, use server actions for forms where appropriate.
+- Performance: Lighthouse ≥ 95, image optimization, font-display: swap, lazy-load media, no unused JS.
+- Accessibility: WCAG AA (landmarks, focus states, ARIA for menus/dialogs, semantic HTML).
+- SEO: metadata API, OpenGraph/Twitter tags, canonical URL, sitemap.xml, robots.txt, JSON-LD schema.
+
+PAGES & ROUTES
+- /           → Hero + core CTA; services overview; “How it works”; trust bar; reviews; FAQs; location cards; newsletter signup.
+- /book       → Booking options: In-home (3 geographies), Zoom coaching nationwide. Embed Calendly-style links as placeholders. Collect name, email, phone, location (zip), preferred times. After submit, show confirmation and send email (server action placeholder).
+- /services   → Three tiles: “Phone & Computer Basics”, “Home Wi-Fi & Streaming”, “Passwords & Safety”. Each tile opens a detail section with scopes, what’s included, and what’s NOT included.
+- /pricing    → Clear tiers:
+                • In-Home First Visit: $99 for 90 min (within 10mi of hub), $75/hr thereafter; small travel fee prompt beyond 10mi.
+                • Zoom Coaching: $50 / 45 min; “max you’ll pay per issue” cap: $90.
+                • 3-Session Bundle: $225; Gift Cards: $50–$150.
+                • Membership (optional MVP): $15/mo includes one 30-min Zoom + $20 off in-home.
+- /locations  → Three hub pages with local SEO copy & CTAs:
+                • Rockingham County, NH (center on Exeter; service area list)
+                • Rowley, MA area (North Shore towns)
+                • Sarasota, FL area
+- /about      → Founder story, values (patience, clarity, privacy/security), background checks, photo(s).
+- /reviews    → Testimonial list + Google review CTA (placeholder link).
+- /blog       → Basic MDX blog index & post template; sample post: “Top 7 iPhone tips for families”.
+- /legal      → Terms, Privacy, Refund/Redo policy (plain language).
+- /contact    → Form with spam protection (honeypot) + business email.
+
+GLOBAL UX
+- Sticky top-nav: Logo, Services, Pricing, Locations, Reviews, Book Now button (accent).
+- Footer: contact, service radius notes, social links, NAP data (Name/Address/Phone), business hours.
+- CTA pattern: “Book Now” primary; “Free 15-minute Zoom diagnostic” secondary (Zoom only).
+
+INTEGRATIONS (scaffold with env placeholders)
+- Payments: Stripe (create checkout links for Gift Cards & Bundles; show buttons but gate actual calls behind placeholders).
+- Scheduling: Embed placeholders for Calendly links: one per hub + one for Zoom.
+- Email: Create server action placeholder to send confirmation (e.g., /api/notify). Put ENV vars (SMTP_*) in .env.local example.
+- Analytics: Add Vercel Analytics or Plausible snippet placeholder; cookie-consent banner.
+
+LOCAL SEO & SCHEMA
+- Include JSON-LD for:
+  • Organization (site-wide)
+  • LocalBusiness on each hub page with serviceArea (zip codes list placeholder), geo (lat/long placeholder), openingHours.
+  • FAQPage on /faq section of home.
+- Each hub page must have unique H1, meta title/description with city/region keywords, directions section, and “areas served” bullets.
+
+COMPONENTS (shadcn/ui)
+- <Header/> with responsive nav & mobile drawer.
+- <Hero/> with headline, subheadline, two CTAs, trust badges, and subtle background pattern.
+- <ServiceCard/> (icon, 3-4 bullets, “What’s included” modal).
+- <PricingTable/> with toggle for Monthly vs One-Time; highlight most popular plan.
+- <Testimonial/> carousel with stars & locality.
+- <FAQ/> accordion (10 common Qs).
+- <BookingWidget/>: radio for In-home vs Zoom → shows correct fields + deep-links to Calendly as a fallback.
+- <ContactForm/> with validation and success/fail states.
+
+COPY GUIDELINES (fill with sensible defaults now)
+- Tone: friendly, patient, trustworthy. Avoid jargon; use short sentences and checklists.
+- Make “What’s included / What’s not” explicit to prevent scope creep (e.g., no ladder/roof installs; no parts supplied).
+- Privacy & safety: no passwords stored; we help set up password manager and 2FA.
+
+COMPLIANCE NOTES
+- Don’t promise outcomes; frame as “we’ll teach and guide you.”
+- Add clear refund/redo policy for Zoom sessions and in-home visits (e.g., redo within 7 days if the taught workflow doesn’t work as described).
+
+NAV & INTERNAL LINKS
+- Prominent “Book Now” across all pages.
+- Cross-link services → pricing → booking.
+- Blog posts link to related services and locations.
+
+ASSETS
+- Use Next/Image with placeholder stock images (unsplash) and alt text.
+- Add favicon and social share images (OG).
+
+DELIVERABLES
+- A complete Next.js 14 project with:
+  • app/ directory pages and route groups for hubs
+  • components/ for the UI building blocks listed
+  • lib/ for utils (schema, email, formatters)
+  • styles/ (Tailwind + globals)
+  • content/ for MDX blog and FAQs
+  • public/ for OG images and favicon
+  • scripts/seed.ts to generate placeholder reviews (name, town, service)
+  • .env.local.example with placeholders: STRIPE_PUBLIC_KEY, STRIPE_SECRET_KEY, SMTP_HOST, SMTP_USER, SMTP_PASS, CALENDLY_URL_ZOOM, CALENDLY_URL_NH, CALENDLY_URL_MA, CALENDLY_URL_FL
+- Include README.md with:
+  • Setup steps (npm i, env, dev)
+  • How to change pricing & hubs
+  • How to add new services or blog posts
+  • Basic SEO checklist before deploy
+
+EXTRA POLISH
+- Add a “Senior-friendly view” toggle that increases font size and contrast.
+- Add printable one-page PDF “New iPhone Day Checklist” (server-generated placeholder; link on /services).
+- Add schema-safe “Gift Card” product page (Stripe link placeholder).
+
+Now scaffold the entire project with realistic placeholder copy and fake data for reviews, locations (Exeter NH; Rowley MA; Sarasota FL), and CTAs. Ensure it builds and runs with `npm run dev`.
