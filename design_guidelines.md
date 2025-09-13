@@ -1,4 +1,4 @@
-# NextStep Tech Coaching - Design Guidelines
+# FocusedTech Coaching - Design Guidelines
 
 ## Design Approach: Reference-Based (Inspired by Modern EdTech/Coaching Platforms)
 

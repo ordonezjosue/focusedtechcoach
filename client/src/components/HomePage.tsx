@@ -134,7 +134,7 @@ export default function HomePage() {
       location: "Newburyport, MA",
       service: "Computer Basics",
       rating: 5,
-      comment: "I was so frustrated with my new laptop until NextStep helped me. Now I can video chat with my grandchildren and manage my photos easily. Thank you!"
+      comment: "I was so frustrated with my new laptop until FocusedTech helped me. Now I can video chat with my grandchildren and manage my photos easily. Thank you!"
     },
     {
       name: "David Kim",
@@ -211,7 +211,7 @@ export default function HomePage() {
       {/* How It Works Section */}
       <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">How NextStep Works</h2>
+          <h2 className="text-3xl font-bold mb-4">How FocusedTech Works</h2>
           <p className="text-lg text-muted-foreground mb-12 max-w-3xl mx-auto">
             Getting tech help shouldn't be stressful. Our process is simple, clear, and focused on your comfort.
           </p>

@@ -26,7 +26,7 @@ export default function Footer() {
           {/* Company Info */}
           <div className="space-y-4">
             <div>
-              <h3 className="text-2xl font-bold mb-2">NextStep</h3>
+              <h3 className="text-2xl font-bold mb-2">FocusedTech</h3>
               <p className="text-primary-foreground/80 leading-relaxed">
                 Patient tech coaching for phones, computers, smart homes, and cybersecurity. 
                 Your pace, not ours.
@@ -43,8 +43,8 @@ export default function Footer() {
               </div>
               <div className="flex items-center">
                 <Mail className="h-4 w-4 mr-3 flex-shrink-0" />
-                <a href="mailto:hello@nextsteptech.coach" className="hover:underline" data-testid="link-footer-email">
-                  hello@nextsteptech.coach
+                <a href="mailto:hello@focusedtech.coach" className="hover:underline" data-testid="link-footer-email">
+                  hello@focusedtech.coach
                 </a>
               </div>
               <div className="flex items-start">
@@ -166,7 +166,7 @@ export default function Footer() {
         <div className="container mx-auto px-4 py-4">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm text-primary-foreground/70">
             <div>
-              © 2025 NextStep Tech Coaching. All rights reserved.
+              © 2025 FocusedTech Coaching. All rights reserved.
             </div>
             <div className="mt-2 md:mt-0 flex items-center space-x-1">
               <Badge variant="outline" className="border-primary-foreground/20 text-primary-foreground/70">

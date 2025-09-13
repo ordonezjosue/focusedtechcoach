@@ -114,11 +114,11 @@ export default function ContactForm() {
               </CardHeader>
               <CardContent>
                 <a 
-                  href="mailto:hello@nextsteptech.coach" 
+                  href="mailto:hello@focusedtech.coach" 
                   className="text-lg text-primary hover:underline"
                   data-testid="link-contact-email-main"
                 >
-                  hello@nextsteptech.coach
+                  hello@focusedtech.coach
                 </a>
                 <p className="text-sm text-muted-foreground mt-2">
                   We typically respond within 24 hours

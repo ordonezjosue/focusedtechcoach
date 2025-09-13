@@ -55,11 +55,11 @@ export default function FAQ({ items }: FAQProps) {
           <p className="text-sm">
             Contact us at{" "}
             <a 
-              href="mailto:hello@nextsteptech.coach" 
+              href="mailto:hello@focusedtech.coach" 
               className="text-primary hover:underline font-medium"
               data-testid="link-contact-email"
             >
-              hello@nextsteptech.coach
+              hello@focusedtech.coach
             </a>{" "}
             or call{" "}
             <a 

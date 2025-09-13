@@ -31,7 +31,7 @@ export default function Header() {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2">
-          <div className="font-bold text-xl text-primary">NextStep</div>
+          <div className="font-bold text-xl text-primary">FocusedTech</div>
         </Link>
 
         {/* Desktop Navigation */}
