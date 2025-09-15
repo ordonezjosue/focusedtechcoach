@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { sendBookingNotification, sendCustomerConfirmation } from "./lib/emailService";
+import { sendBookingNotificationGmail, sendCustomerConfirmationGmail } from "./lib/gmailService";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // put application routes here
@@ -22,11 +22,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      // Send notification to business email
-      const businessNotificationSent = await sendBookingNotification(bookingData);
+      // Send notification to business email using Gmail API
+      const businessNotificationSent = await sendBookingNotificationGmail(bookingData);
       
-      // Send confirmation to customer
-      const customerConfirmationSent = await sendCustomerConfirmation(bookingData);
+      // Send confirmation to customer using Gmail API
+      const customerConfirmationSent = await sendCustomerConfirmationGmail(bookingData);
 
       if (businessNotificationSent && customerConfirmationSent) {
         res.json({ 
