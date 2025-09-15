@@ -26,8 +26,10 @@ const createGmailTransporter = async () => {
 
   const accessToken = await oauth2Client.getAccessToken();
 
-  const transporter = nodemailer.createTransporter({
-    service: 'gmail',
+  const transporter = nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 587,
+    secure: false,
     auth: {
       type: 'OAuth2',
       user: process.env.GMAIL_USER || 'focusedtechcoach@gmail.com',
