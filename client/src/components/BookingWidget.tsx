@@ -65,22 +65,30 @@ export default function BookingWidget() {
     setIsSubmitting(true)
     
     try {
-      // todo: remove mock functionality - implement actual booking submission
-      console.log('Booking submitted:', data)
-      
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000))
-      
-      toast({
-        title: "Booking Request Received!",
-        description: "We'll contact you within 24 hours to confirm your appointment.",
+      const response = await fetch('/api/booking', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data)
       })
+
+      const result = await response.json()
       
-      form.reset()
+      if (response.ok && result.success) {
+        toast({
+          title: "Booking Request Received!",
+          description: result.message || "We'll contact you within 24 hours to confirm your appointment.",
+        })
+        form.reset()
+      } else {
+        throw new Error(result.error || 'Failed to submit booking request')
+      }
     } catch (error) {
+      console.error('Booking submission error:', error)
       toast({
         title: "Something went wrong",
-        description: "Please try again or call us directly at (603) 555-0123",
+        description: error instanceof Error ? error.message : "Please try again or call us directly at (603) 555-0123",
         variant: "destructive"
       })
     } finally {
