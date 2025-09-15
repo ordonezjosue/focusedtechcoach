@@ -20,28 +20,38 @@ export default function PricingTable() {
   const [isOneTime, setIsOneTime] = useState(true)
 
   const handleBookInHome = () => {
-    console.log('Book in-home session clicked')
-    // todo: remove mock functionality - navigate to in-home booking
+    const element = document.querySelector('#contact')
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
   }
 
   const handleBookZoom = () => {
-    console.log('Book Zoom session clicked')  
-    // todo: remove mock functionality - navigate to Zoom booking
+    const element = document.querySelector('#contact')
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
   }
 
   const handleBuyBundle = () => {
-    console.log('Buy 3-session bundle clicked')
-    // todo: remove mock functionality - navigate to bundle purchase
+    const element = document.querySelector('#contact')
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
   }
 
   const handleBuyGiftCard = () => {
-    console.log('Buy gift card clicked')
-    // todo: remove mock functionality - navigate to gift card purchase  
+    const element = document.querySelector('#contact')
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
   }
 
   const handleMembership = () => {
-    console.log('Get membership clicked')
-    // todo: remove mock functionality - navigate to membership signup
+    const element = document.querySelector('#contact')
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
   }
 
   const oneTimePlans: PricingPlan[] = [

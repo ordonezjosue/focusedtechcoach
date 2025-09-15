@@ -5,13 +5,17 @@ import heroImage from "@assets/generated_images/Tech_coaching_workspace_hero_bac
 
 export default function Hero() {
   const handleBookNow = () => {
-    console.log('Book Now clicked')
-    // todo: remove mock functionality - navigate to booking page
+    const element = document.querySelector('#contact')
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
   }
 
   const handleFreeDiagnostic = () => {
-    console.log('Free Diagnostic clicked')
-    // todo: remove mock functionality - navigate to Zoom booking
+    const element = document.querySelector('#contact')
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
   }
 
   return (

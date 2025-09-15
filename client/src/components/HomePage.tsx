@@ -199,8 +199,10 @@ export default function HomePage() {
   }
 
   const handleLocationClick = (location: string) => {
-    console.log(`Location clicked: ${location}`)
-    // todo: remove mock functionality - navigate to location page
+    const element = document.querySelector('#contact')
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
   }
 
   return (
@@ -354,6 +356,7 @@ export default function HomePage() {
                   <Button 
                     variant="outline" 
                     className="w-full"
+                    onClick={() => handleLocationClick(location.name)}
                     data-testid={`button-location-${location.hubCity.toLowerCase()}`}
                   >
                     Book in {location.hubCity}
@@ -376,7 +379,16 @@ export default function HomePage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <Button className="w-full" data-testid="button-zoom-nationwide">
+                <Button 
+                  className="w-full" 
+                  onClick={() => {
+                    const element = document.querySelector('#contact')
+                    if (element) {
+                      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                    }
+                  }}
+                  data-testid="button-zoom-nationwide"
+                >
                   Book Zoom Session
                 </Button>
               </CardContent>

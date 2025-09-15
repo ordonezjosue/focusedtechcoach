@@ -3,12 +3,12 @@ import { Link, useLocation } from "wouter"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Switch } from "@/components/ui/switch"
-import { Menu, Moon, Sun, Accessibility } from "lucide-react"
+import { Menu, Moon, Sun } from "lucide-react"
 import { useTheme } from "@/lib/theme-provider"
 
 export default function Header() {
   const [, setLocation] = useLocation()
-  const { theme, setTheme, seniorMode, setSeniorMode } = useTheme()
+  const { theme, setTheme } = useTheme()
   const [isOpen, setIsOpen] = useState(false)
 
   const navItems = [
@@ -79,16 +79,6 @@ export default function Header() {
             {theme === "light" ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </Button>
 
-          {/* Senior Mode Toggle */}
-          <div className="hidden sm:flex items-center space-x-2">
-            <Accessibility className="h-4 w-4" />
-            <Switch
-              checked={seniorMode}
-              onCheckedChange={setSeniorMode}
-              data-testid="switch-senior-mode"
-            />
-          </div>
-
           {/* CTA Button */}
           <Button
             onClick={() => handleNavClick("#contact", false)}
@@ -119,21 +109,14 @@ export default function Header() {
                   </Button>
                 ))}
                 <div className="border-t pt-4">
-                  <div className="flex items-center justify-between py-2">
-                    <span className="text-sm font-medium">Senior Mode</span>
-                    <Switch
-                      checked={seniorMode}
-                      onCheckedChange={setSeniorMode}
-                    />
-                  </div>
+                  <Button
+                    onClick={() => handleNavClick("#contact", false)}
+                    className="w-full"
+                    data-testid="button-book-now-mobile"
+                  >
+                    Book Now
+                  </Button>
                 </div>
-                <Button
-                  onClick={() => handleNavClick("#contact", false)}
-                  className="w-full"
-                  data-testid="button-book-now-mobile"
-                >
-                  Book Now
-                </Button>
               </nav>
             </SheetContent>
           </Sheet>
