@@ -251,7 +251,7 @@ export default function HomePage() {
       </section>
 
       {/* Services Overview */}
-      <section className="py-16 bg-background">
+      <section id="services" className="py-16 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Our Tech Coaching Services</h2>
@@ -309,7 +309,7 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-16 bg-muted/30">
+      <section id="testimonials" className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">What Our Clients Say</h2>
@@ -327,7 +327,7 @@ export default function HomePage() {
       </section>
 
       {/* Location Cards */}
-      <section className="py-16 bg-background">
+      <section id="locations" className="py-16 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Our Service Areas</h2>
