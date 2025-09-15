@@ -20,7 +20,7 @@ interface BookingData {
 
 export async function sendBookingNotification(
   bookingData: BookingData,
-  businessEmail: string = "hello@focusedtech.coach"
+  businessEmail: string = "focusedtechcoach@gmail.com"
 ): Promise<boolean> {
   try {
     const subject = `New ${bookingData.serviceType === 'zoom' ? 'Zoom' : 'In-Home'} Appointment Request - ${bookingData.name}`;
@@ -139,7 +139,7 @@ export async function sendCustomerConfirmation(
       from: 'noreply@focusedcoaching.replit.app',
       subject: subject,
       html: htmlContent,
-      replyTo: 'hello@focusedtech.coach'
+      replyTo: 'focusedtechcoach@gmail.com'
     };
 
     await sgMail.send(msg);
